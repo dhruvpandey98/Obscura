@@ -1,0 +1,17 @@
+.marquee-section{
+  padding:32px 0;border-top:1px solid rgba(201,168,76,0.15);
+  border-bottom:1px solid rgba(201,168,76,0.15);
+  overflow:hidden;position:relative;
+}
+.marquee-track{
+  display:flex;gap:0;white-space:nowrap;
+  animation:marquee 20s linear infinite;
+}
+.marquee-track:hover{animation-play-state:paused}
+.marquee-item{
+  display:inline-flex;align-items:center;gap:32px;padding:0 40px;
+  font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.1em;
+  color:rgba(201,168,76,0.5);
+}
+.marquee-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;opacity:0.4}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}

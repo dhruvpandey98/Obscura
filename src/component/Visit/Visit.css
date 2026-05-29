@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.visit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+  padding: 100px;
+  background-color: #0F0F0F;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── LEFT ── */
+.left-container {
+  flex: 2;
+  padding: 1rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.head::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: #C89B3C;
+}
+
+.head p {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #C89B3C;
+  font-weight: 500;
+}
+
+.title {
+  margin-bottom: 48px;
+}
+
+.title h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  line-height: 1.08;
+  font-weight: 400;
+  color: #f0e0c0;
+}
+
+.color {
+  color: #C89B3C;
+  font-style: italic;
+}
+
+/* ── INFO GRID ── */
+/* ── CONTENT SECTION ── */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.location,
+.hours,
+.reservation {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.reservation {
+  border-bottom: none;
+}
+
+/* Icon box */
+.location-icon,
+.hours-icon,
+.rev-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+/* Text block */
+.location-title p,
+.hours-title p,
+.rev-title p {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #C89B3C;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.location-text p,
+.hours-text p,
+.rev-text p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.6;
+}
+.visit {
+  display: flex;
+  gap: 2rem;
+  padding: 4rem 2rem;
+  align-items: stretch;
+  min-height: 600px;
+}
+
+.left-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.right-container {
+  flex: 1;
+}
+
+.map-wrapper {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+}
+
+.map-wrapper iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .visit {
+    flex-direction: column;
+    padding: 60px 32px;
+    gap: 48px;
+  }
+
+  .title h1 {
+    font-size: 3.2rem;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .location,
+  .hours,
+  .reservation {
+    padding: 16px 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(200, 155, 60, 0.1);
+  }
+
+  .reservation {
+    border-bottom: none;
+  }
+}

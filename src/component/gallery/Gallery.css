@@ -1,0 +1,394 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #b3b3b3;
+
+    --color-border-primary: #ffffff;
+    --color-border-secondary: #666666;
+    --color-border-tertiary: #333333;
+
+    --color-background-primary: #111111;
+    --color-background-secondary: #1a1a1a;
+}
+
+body{
+    background: #0F0F0F;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* ========================= */
+/* GALLERY ROOT */
+/* ========================= */
+
+.gallery-root{
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 80px 40px;
+
+    overflow: hidden;
+}
+.gallery-root p{
+    color: #C89B3C;
+}
+
+/* ========================= */
+/* MAIN SLIDER */
+/* ========================= */
+
+.gallery-wrap{
+    width: 70%;
+    max-width: 1100px;
+
+    aspect-ratio: 16/9;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background: #0a0a0a;
+
+    position: relative;
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.5);
+
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ========================= */
+/* TRACK */
+/* ========================= */
+
+.slides-track{
+    display: flex;
+
+    height: 100%;
+
+    transition: transform 0.7s cubic-bezier(0.77, 0, 0.18, 1);
+
+    will-change: transform;
+}
+
+/* ========================= */
+/* SINGLE SLIDE */
+/* ========================= */
+
+.slide{
+    min-width: 100%;
+    height: 100%;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+/* ========================= */
+/* IMAGE */
+/* ========================= */
+
+.slide-bg{
+    position: absolute;
+    inset: 0;
+
+    background-size: cover;
+    background-position: center;
+
+    transform: scale(1.08);
+
+    transition: transform 8s ease;
+}
+
+.slide.active .slide-bg{
+    transform: scale(1);
+}
+
+/* ========================= */
+/* OVERLAY */
+/* ========================= */
+
+.slide-overlay{
+    position: absolute;
+    inset: 0;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(0,0,0,0.55) 0%,
+        transparent 60%,
+        rgba(0,0,0,0.3) 100%
+    );
+}
+
+/* ========================= */
+/* CONTENT */
+/* ========================= */
+
+.slide-content{
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 32px;
+
+    transform: translateY(12px);
+
+    opacity: 0;
+
+    transition:
+    transform 0.6s cubic-bezier(0.16,1,0.3,1) 0.15s,
+    opacity 0.6s ease 0.15s;
+}
+
+.slide.active .slide-content{
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* ========================= */
+/* TAG */
+/* ========================= */
+
+.slide-tag{
+    display: inline-block;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: rgba(255,255,255,0.8);
+
+    border: 1px solid rgba(255,255,255,0.35);
+
+    padding: 4px 10px;
+
+    border-radius: 20px;
+
+    margin-bottom: 10px;
+}
+
+/* ========================= */
+/* TITLE */
+/* ========================= */
+
+.slide-title{
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(28px, 4vw, 50px);
+
+    font-weight: 300;
+
+    color: white;
+
+    line-height: 1.1;
+
+    margin-bottom: 8px;
+
+    letter-spacing: -0.5px;
+}
+
+/* ========================= */
+/* SUBTITLE */
+/* ========================= */
+
+.slide-sub{
+    font-size: 14px;
+
+    color: rgba(255,255,255,0.7);
+
+    font-weight: 300;
+
+    letter-spacing: 0.4px;
+}
+
+/* ========================= */
+/* NAVIGATION */
+/* ========================= */
+
+.gallery-nav{
+    width: 70%;
+    max-width: 1100px;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 20px;
+}
+
+/* ========================= */
+/* DOTS */
+/* ========================= */
+
+.dots{
+    display: flex;
+    gap: 8px;
+
+    align-items: center;
+}
+
+.dot{
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: var(--color-border-secondary);
+
+    border: none;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.dot.active{
+    width: 24px;
+
+    border-radius: 20px;
+
+    background: white;
+}
+
+.dot:hover{
+    background: #ccc;
+}
+
+/* ========================= */
+/* BUTTONS */
+/* ========================= */
+
+.nav-btns{
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn{
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    background: rgba(255,255,255,0.04);
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-btn:hover{
+    background: rgba(255,255,255,0.1);
+
+    transform: scale(1.05);
+}
+
+/* ========================= */
+/* COUNTER */
+/* ========================= */
+
+.slide-counter{
+    font-size: 13px;
+
+    color: #b3b3b3;
+
+    margin-left: 12px;
+}
+
+/* ========================= */
+/* PROGRESS */
+/* ========================= */
+
+.progress-bar{
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    height: 3px;
+
+    width: 0%;
+
+    background: white;
+}
+
+/* ========================= */
+/* THUMBNAILS */
+/* ========================= */
+
+.thumbnails{
+    width: 70%;
+    max-width: 1100px;
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+    overflow-x: auto;
+
+    scrollbar-width: none;
+}
+
+.thumbnails::-webkit-scrollbar{
+    display: none;
+}
+
+.thumb{
+    min-width: 80px;
+    height: 50px;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    border: 2px solid transparent;
+
+    transition: 0.3s ease;
+
+    flex-shrink: 0;
+}
+
+.thumb.active{
+    border-color: white;
+}
+
+.thumb:hover{
+    transform: scale(1.05);
+}
+
+.thumb-bg{
+    width: 100%;
+    height: 100%;
+
+    background-size: cover;
+    background-position: center;
+}

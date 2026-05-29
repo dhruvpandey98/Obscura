@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Funnel+Display:wght@300..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body{
+    background-color: #0F0F0F;
+}
+.hero{
+    background: radial-gradient(
+  ellipse 80% 60% at 50% 60%,
+  #2a1200 0%,       /* warm brown center glow */
+  #1a0900 25%,      /* deep brown */
+  #0f0500 55%,      /* very dark brown */
+  #080300 80%,      /* near black */
+  #000000 100%      /* pure black edges */
+);
+    height: 100vh;
+    width: auto; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center; 
+    Flex-direction: column
+}
+.hero .title{
+    margin-bottom: 20px;
+}
+
+.hero .title h1{
+    font-family: "Playfair Display", serif;
+    color: white;
+    font-weight: 400;
+    line-height: 7rem;
+    letter-spacing: -0.01em;
+    font-style: normal;
+    font-size: 7rem;
+    margin-bottom: 5px;
+}
+
+.highlight{
+    color: #e6b54d;
+    font-style: italic;
+}
+.content{
+    color:  #8a7a6a;
+    max-width: 460px;
+}
+.content p{
+    font-family: "DM Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1rem;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+.btns{
+    display: flex;
+    gap: 16px;
+    padding: 15px;
+    justify-content: center;
+    align-items: center;
+    
+}
+.btns button{
+    font-size: 12px;
+    letter-spacing: 0.12rem;
+    background: transparent;
+    background-color: #C89B3C;
+    color: #1A1008;
+    border: none ;
+    border-radius: 3px;
+    padding: 12px 28px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btns button:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 3px 8px rgba(200, 155, 60, 0.2);
+}
+

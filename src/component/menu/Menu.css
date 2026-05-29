@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Raleway:wght@300;400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.Menu {
+  background-color: #0D0A07;
+  min-height: 100vh;
+  padding: 80px 60px;
+  font-family: 'Raleway', sans-serif;
+}
+
+.Menu .top p {
+  text-align: center;
+  font-family: 'Raleway', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #836a4b;
+  margin-bottom: 16px;
+}
+
+.Menu .title h1 {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 60px;
+  font-weight: 400;
+  color: #E8DCC8;
+  letter-spacing: -0.01em;
+  margin-bottom: 52px;
+  line-height: 1.1;
+}
+
+.Menu .categories {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 52px;
+}
+
+.Menu .categories button {
+  background: transparent;
+  border: 1px solid #C9A84C;
+  color: #C9A84C;
+  font-family: 'Raleway', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.Menu .categories button:first-child,
+.Menu .categories button.active {
+  background: #C9A84C;
+  color: #1A0F00;
+}
+
+.Menu .categories button:hover {
+  background: #C9A84C;
+  color: #1A0F00;
+}
+
+.Menu .grids {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1100px) {
+  .Menu .grids {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .Menu .grids {
+    grid-template-columns: 1fr;
+  }
+  .Menu .title h1 {
+    font-size: 44px;
+  }
+  .Menu {
+    padding: 60px 24px;
+  }
+}

@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Funnel+Display:wght@300..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.navbar{
+    background-color:#0F0F0F;
+    padding: 32px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    height: 70px;
+}
+.left{
+    display: flex;
+    justify-content: flex-start;
+}
+.left img{
+    width: 130px;
+    object-fit: contain;
+}
+.right{
+    color: aliceblue;
+    font-family: "Montserrat", sans-serif; 
+}
+.right ul{
+    list-style: none;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 12px;
+        
+}
+.right ul a{
+    text-decoration: none;
+    color: white;
+    text-transform: uppercase;
+}
+.right ul a:hover {
+  color: #ffb347;
+}
+
+.btn button{
+    display: flex;
+    justify-content: flex-end;
+    background: transparent;
+    color: #C89B3C;
+    border: 2px #C89B3C solid ;
+    border-radius: 30px;
+    padding: 12px 15px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn button:hover{
+    color: white;
+    background-color: #e6b54d;
+}
+.btn button{
+    transition: all 0.3s ease;
+}
+.btn button:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 3px 8px rgba(200, 155, 60, 0.2);
+}
