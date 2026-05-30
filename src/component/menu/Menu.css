@@ -1,95 +1,235 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Raleway:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Raleway:wght@300;400;500&display=swap');
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+
 .Menu {
-  background-color: #0D0A07;
-  min-height: 100vh;
-  padding: 80px 60px;
-  font-family: 'Raleway', sans-serif;
+    background-color: #0D0500;
+    min-height: 100vh;
+    padding: 140px 80px;
+    font-family: 'DM Sans', sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.Menu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201, 168, 76, 0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(61, 31, 10, 0.2) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.Menu > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+.Menu .top {
+    text-align: center;
+    margin-bottom: 20px;
 }
 
 .Menu .top p {
-  text-align: center;
-  font-family: 'Raleway', sans-serif;
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: #836a4b;
-  margin-bottom: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: #C9A84C;
+}
+
+.Menu .title {
+    text-align: center;
+    margin-bottom: 56px;
 }
 
 .Menu .title h1 {
-  text-align: center;
-  font-family: 'Playfair Display', serif;
-  font-size: 60px;
-  font-weight: 400;
-  color: #E8DCC8;
-  letter-spacing: -0.01em;
-  margin-bottom: 52px;
-  line-height: 1.1;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 300;
+    color: #F5ECD7;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
 }
 
+
 .Menu .categories {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
 }
 
 .Menu .categories button {
-  background: transparent;
-  border: 1px solid #C9A84C;
-  color: #C9A84C;
-  font-family: 'Raleway', sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 10px 22px;
-  cursor: pointer;
-  border-radius: 2px;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.Menu .categories button:first-child,
-.Menu .categories button.active {
-  background: #C9A84C;
-  color: #1A0F00;
+    background: transparent;
+    border: 1px solid rgba(201, 168, 76, 0.35);
+    color: rgba(245, 236, 215, 0.5);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    cursor: pointer;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    white-space: nowrap;
 }
 
 .Menu .categories button:hover {
-  background: #C9A84C;
-  color: #1A0F00;
+    border-color: #C9A84C;
+    color: #C9A84C;
+    background: rgba(201, 168, 76, 0.06);
 }
+
+.Menu .categories button.active,
+.Menu .categories button:first-child {
+    background: #C9A84C;
+    color: #0D0500;
+    border-color: #C9A84C;
+}
+
 
 .Menu .grids {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+/* ── Large Tablet (max 1200px) ── */
+@media (max-width: 1200px) {
+    .Menu {
+        padding: 120px 48px;
+    }
+
+    .Menu .grids {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
-@media (max-width: 1100px) {
-  .Menu .grids {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* ── Tablet (max 1024px) ── */
+@media (max-width: 1024px) {
+    .Menu {
+        padding: 100px 40px;
+    }
+
+    .Menu .grids {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .Menu .title h1 {
+        font-size: clamp(2.2rem, 6vw, 3.2rem);
+    }
 }
 
+/* ── Tablet portrait (max 768px) ── */
+@media (max-width: 768px) {
+    .Menu {
+        padding: 100px 32px;
+    }
+
+    .Menu .title {
+        margin-bottom: 40px;
+    }
+
+    .Menu .categories {
+        gap: 6px;
+        margin-bottom: 40px;
+    }
+
+    .Menu .categories button {
+        padding: 9px 18px;
+        font-size: 10px;
+    }
+
+    .Menu .grids {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+}
+
+/* ── Mobile (max 600px) ── */
 @media (max-width: 600px) {
-  .Menu .grids {
-    grid-template-columns: 1fr;
-  }
-  .Menu .title h1 {
-    font-size: 44px;
-  }
-  .Menu {
-    padding: 60px 24px;
-  }
+    .Menu {
+        padding: 80px 24px;
+    }
+
+    .Menu .top p {
+        font-size: 9px;
+        letter-spacing: 0.4em;
+    }
+
+    .Menu .title h1 {
+        font-size: clamp(2rem, 10vw, 2.8rem);
+    }
+
+    .Menu .title {
+        margin-bottom: 32px;
+    }
+
+    .Menu .categories {
+        gap: 6px;
+        margin-bottom: 32px;
+        justify-content: center;
+    }
+
+    .Menu .categories button {
+        padding: 8px 14px;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+    }
+
+    .Menu .grids {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+
+/* ── Small Mobile (max 480px) ── */
+@media (max-width: 480px) {
+    .Menu {
+        padding: 72px 16px;
+    }
+
+    .Menu .grids {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        max-width: 380px;
+    }
+
+    .Menu .categories {
+        gap: 6px;
+    }
+
+    .Menu .categories button {
+        padding: 8px 12px;
+        font-size: 9px;
+    }
+}
+
+/* ── Very Small (max 360px) ── */
+@media (max-width: 360px) {
+    .Menu .title h1 {
+        font-size: 1.9rem;
+    }
+
+    .Menu .categories button {
+        padding: 7px 10px;
+        font-size: 9px;
+        letter-spacing: 0.08em;
+    }
 }

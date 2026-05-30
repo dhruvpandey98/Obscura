@@ -1,69 +1,290 @@
-@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Funnel+Display:wght@300..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Funnel+Display:wght@300..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 
-*{
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
-.navbar{
-    background-color:#0F0F0F;
-    padding: 32px 40px;
+
+html {
+    scroll-behavior: smooth;
+}
+
+.navbar {
+    background-color: #0F0F0F;
+    padding: 0 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 0.8rem;
     height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
 }
-.left{
+.left {
     display: flex;
-    justify-content: flex-start;
+    align-items: center;
+    z-index: 1101;
+    position: relative;
 }
-.left img{
+
+.left img {
     width: 130px;
     object-fit: contain;
 }
-.right{
+
+.right {
     color: aliceblue;
-    font-family: "Montserrat", sans-serif; 
+    font-family: "Montserrat", sans-serif;
 }
-.right ul{
+
+.right ul {
     list-style: none;
-    text-decoration: none;
     display: flex;
     justify-content: center;
     gap: 40px;
     font-size: 12px;
-        
 }
-.right ul a{
+
+.right ul a {
     text-decoration: none;
     color: white;
     text-transform: uppercase;
-}
-.right ul a:hover {
-  color: #ffb347;
+    transition: color 0.3s ease;
+    position: relative;
 }
 
-.btn button{
-    display: flex;
-    justify-content: flex-end;
+.right ul a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #C89B3C;
+    transition: width 0.3s ease;
+}
+
+.right ul a:hover {
+    color: #C89B3C;
+}
+
+.right ul a:hover::after {
+    width: 100%;
+}
+
+.btn button {
     background: transparent;
     color: #C89B3C;
-    border: 2px #C89B3C solid ;
-    border-radius: 30px;
-    padding: 12px 15px;
+    border: 1px solid #C89B3C;
+    border-radius: 0;
+    padding: 12px 24px;
     font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
     cursor: pointer;
     transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-family: "Montserrat", sans-serif;
 }
-.btn button:hover{
-    color: white;
-    background-color: #e6b54d;
+
+.btn button:hover {
+    background-color: #C89B3C;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(200, 155, 60, 0.2);
 }
-.btn button{
-    transition: all 0.3s ease;
+
+.btn a {
+    text-decoration: none;
+    color: #C89B3C;
+    transition: color 0.3s ease;
+    font-family: "Montserrat", sans-serif;
+    letter-spacing: 0.15em;
 }
-.btn button:hover{
-    transform: translateY(-4px);
-    box-shadow: 0 3px 8px rgba(200, 155, 60, 0.2);
+
+.btn button:hover a {
+    color: #0F0F0F;
+}
+
+/* ── Hamburger ── */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 1101;
+    padding: 8px;
+    position: relative;
+    background: transparent;
+    border: none;
+}
+
+.bar {
+    display: block;
+    width: 26px;
+    height: 1.5px;
+    background-color: #C89B3C;
+    border-radius: 0;
+    transition: all 0.35s ease;
+    transform-origin: center;
+}
+
+/* Animate to X */
+.hamburger.active .bar:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+.hamburger.active .bar:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Mobile reserve button hidden on desktop */
+.mobile-btn {
+    display: none;
+}
+.desktop-btn {
+    display: block;
+}
+
+/* ── Tablet (max 1024px) ── */
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 0 24px;
+    }
+    .right ul {
+        gap: 20px;
+    }
+}
+
+/* ── Mobile (max 768px) ── */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 20px;
+    }
+
+    /* Hide desktop links */
+    .right {
+        display: none;
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: #0D0500;
+        z-index: 1050;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+    }
+
+    /* Open state */
+    .right.open {
+        display: flex;
+    }
+
+    /* Large serif links — OBSCURA style */
+    .right ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 36px;
+        width: 100%;
+        padding: 0;
+    }
+
+    .right ul li {
+        text-align: center;
+        width: 100%;
+    }
+
+    .right ul a {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(28px, 8vw, 44px);
+        font-weight: 300;
+        letter-spacing: 0.12em;
+        color: rgba(245, 236, 215, 0.75);
+        display: block;
+        padding: 4px 0;
+        font-style: normal;
+    }
+
+    .right ul a::after {
+        bottom: 0;
+    }
+
+    .right ul a:hover {
+        color: #C89B3C;
+    }
+
+    /* Hide desktop button */
+    .desktop-btn {
+        display: none;
+    }
+
+    /* Show mobile button inside overlay */
+    .mobile-btn {
+        display: flex;
+        justify-content: center;
+        margin-top: 52px;
+        width: 100%;
+    }
+
+    .mobile-btn button {
+        padding: 14px 44px;
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        border-radius: 0;
+    }
+
+    /* Show hamburger */
+    .hamburger {
+        display: flex;
+    }
+
+    /* Lock scroll when menu open */
+    body.menu-open {
+        overflow: hidden;
+    }
+}
+
+/* ── Small Mobile (max 480px) ── */
+@media (max-width: 480px) {
+    .left img {
+        width: 100px;
+    }
+
+    .right ul a {
+        font-size: clamp(22px, 9vw, 34px);
+    }
+
+    .right ul {
+        gap: 28px;
+    }
+
+    .mobile-btn button {
+        padding: 12px 32px;
+        font-size: 10px;
+    }
+}
+
+/* ── Very Small (max 360px) ── */
+@media (max-width: 360px) {
+    .left img {
+        width: 90px;
+    }
+
+    .right ul a {
+        font-size: 22px;
+    }
+
+    .right ul {
+        gap: 24px;
+    }
 }

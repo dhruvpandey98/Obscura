@@ -1,5 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import './Gallery.css'
+import img2 from './Images/2.jpg';
+import img3 from './Images/3.jpg';
+import img4 from './Images/4.jpg';
+
 
 const slides = [
   {
@@ -9,28 +13,22 @@ const slides = [
     sub: 'Sunlit corner table, morning ritual',
   },
   {
-    img: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1200&q=80',
+    img: img2,
     tag: 'Latte art',
     title: 'Poured with Patience',
     sub: 'Rosette in a ceramic cup',
   },
   {
-    img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80',
+    img: img3,
     tag: 'Ambience',
     title: 'Warm & Worn',
     sub: 'Brick walls, soft jazz, slow afternoons',
   },
   {
-    img: 'https://images.unsplash.com/photo-1525610553991-2bede1a236e2?w=1200&q=80',
+    img: img4,
     tag: 'Barista',
     title: 'The Craft',
     sub: 'Steam pressure, 93 °C, thirty seconds',
-  },
-  {
-    img: 'https://images.unsplash.com/photo-1507914997125-4cb30e498847?w=1200&q=80',
-    tag: 'Roastery',
-    title: 'Beans & Origins',
-    sub: 'Single-origin, small-batch roasted',
   },
 ]
 
@@ -39,9 +37,7 @@ const Gallery = () => {
   const [playing, setPlaying] = useState(true)
   const timerRef = useRef(null)
 
-  const goTo = (n) => {
-    setCurrent((n + slides.length) % slides.length)
-  }
+  const goTo = (n) => setCurrent((n + slides.length) % slides.length)
 
   const startTimer = () => {
     timerRef.current = setInterval(() => {
@@ -49,9 +45,7 @@ const Gallery = () => {
     }, 4000)
   }
 
-  const stopTimer = () => {
-    clearInterval(timerRef.current)
-  }
+  const stopTimer = () => clearInterval(timerRef.current)
 
   useEffect(() => {
     if (playing) startTimer()
@@ -59,22 +53,9 @@ const Gallery = () => {
     return () => stopTimer()
   }, [playing])
 
-  const handlePrev = () => {
-    stopTimer()
-    goTo(current - 1)
-    if (playing) startTimer()
-  }
-
-  const handleNext = () => {
-    stopTimer()
-    goTo(current + 1)
-    if (playing) startTimer()
-  }
-
-  const togglePlay = () => {
-    setPlaying((prev) => !prev)
-  }
-
+  const handlePrev = () => { stopTimer(); goTo(current - 1); if (playing) startTimer() }
+  const handleNext = () => { stopTimer(); goTo(current + 1); if (playing) startTimer() }
+  const togglePlay = () => setPlaying((prev) => !prev)
   const pad = (n) => String(n).padStart(2, '0')
 
   return (
@@ -85,7 +66,10 @@ const Gallery = () => {
       </div>
 
       <div className="gallery-wrap">
-        <div className="slides-track">
+        <div
+          className="slides-track"
+          style={{ transform: `translateX(-${current * 100}%)` }}
+        >
           {slides.map((slide, i) => (
             <div key={i} className={`slide ${i === current ? 'active' : ''}`}>
               <div
@@ -120,11 +104,11 @@ const Gallery = () => {
           </span>
         </div>
         <div className="nav-btns">
-          <button className="nav-btn" onClick={handlePrev}>Prev</button>
+          <button className="nav-btn" onClick={handlePrev}>‹</button>
           <button className="nav-btn" onClick={togglePlay}>
-            {playing ? 'Pause' : 'Play'}
+            {playing ? '⏸' : '▶'}
           </button>
-          <button className="nav-btn" onClick={handleNext}>Next</button>
+          <button className="nav-btn" onClick={handleNext}>›</button>
         </div>
       </div>
 
@@ -133,11 +117,15 @@ const Gallery = () => {
           <div
             key={i}
             className={`thumb ${i === current ? 'active' : ''}`}
-            style={{ backgroundImage: `url('${slide.img}')` }}
             onClick={() => goTo(i)}
             role="button"
             aria-label={slide.title}
-          />
+          >
+            <div
+              className="thumb-bg"
+              style={{ backgroundImage: `url('${slide.img}')` }}
+            />
+          </div>
         ))}
       </div>
     </div>

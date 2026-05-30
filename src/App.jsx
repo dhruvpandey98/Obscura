@@ -154,19 +154,36 @@ const App = () => {
 
   return (
     <div>
-
       <Navbar />
-      <Hero />
+      <section id="home">
+        <Hero />
+      </section>
+
       <Marquee />
-      <About />
-      <Menu menuItems = {menuItems}/>
-      <Experience />
-      {/*
-      <Testimonials rev = {rev}/>
-      */}
-      <Gallery />
-      <Visit />
-      <Footer />
+
+      <section id="about">
+        <About />
+      </section>
+
+      <section id="menu">
+        <Menu menuItems={menuItems} />
+      </section>
+
+      <section id="experience">
+        <Experience />
+      </section>
+
+      <section id="gallery">
+        <Gallery />
+      </section>
+
+      <section id="visit">
+        <Visit />
+      </section>
+
+      <section id="footer">
+        <Footer />
+      </section>
     </div>
   )
 
